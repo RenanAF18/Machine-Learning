@@ -1,67 +1,50 @@
-# Previsão de Vendas da Amazon com Random Forest
+# Previsão de Vendas da Amazon
 
-Projeto de Machine Learning iniciante que prevê a receita total de vendas usando Random Forest Regression.
+Projeto simples de Machine Learning que prevê quanto de receita uma venda vai gerar.
 
-# 📋 Requisitos
+## Como rodar
 
+Primeiro instale as bibliotecas:
 ```bash
 pip install pandas matplotlib scikit-learn
 ```
 
-## 🚀 Como usar
-
-1. Certifique-se de ter o arquivo `amazon_sales_dataset.csv` na mesma pasta
-2. Execute o script:
+Depois rode o script:
 ```bash
 python regressao_simples.py
 ```
 
-## 📊 O que o projeto faz
+## O que o código faz
 
-1. **Carrega** 50.000 vendas da Amazon
-2. **Explora** os dados (primeiras linhas, estatísticas, correlações)
-3. **Prepara** os dados separando features (X) e target (y)
-4. **Treina** um modelo Random Forest com 100 árvores
-5. **Prevê** a receita total de novas vendas
-6. **Avalia** o modelo usando MAE (Mean Absolute Error)
-7. **Visualiza** os resultados em gráficos
-8. **Testa** com dados novos
+Basicamente ele:
+- Carrega um dataset com 50 mil vendas da Amazon
+- Analisa os dados pra entender melhor
+- Treina um modelo Random Forest
+- Testa se o modelo consegue prever bem
+- Mostra uns gráficos com os resultados
 
-## 🎯 Features utilizadas
+## Dados usados
 
-- `discounted_price`: Preço com desconto
-- `quantity_sold`: Quantidade vendida
-- `price`: Preço original
+O modelo usa 3 informações pra fazer a previsão:
+- Preço com desconto
+- Quantidade vendida
+- Preço original
 
-## 📈 Resultados
+## Resultados
 
-- **MAE**: $0.09 (erro médio de 9 centavos por previsão)
-- **Importância das features**:
-  - discounted_price: 54.8%
-  - quantity_sold: 45.2%
-  - price: 0.0%
+O modelo acerta com um erro médio de apenas **$0.09** por previsão, o que é bem bom!
 
-## 📁 Arquivos gerados
+As features mais importantes são:
+- Preço com desconto (55%)
+- Quantidade vendida (45%)
 
-- `resultados.png`: Gráficos de visualização das previsões
+## Arquivos
 
-## 🧠 Conceitos de ML aplicados
+- `regressao_simples.py` - código principal
+- `amazon_sales_dataset.csv` - dados das vendas
+- `resultados.png` - gráficos gerados
+- `README.md` - este arquivo
 
-- Train/Test Split (80/20)
-- Random Forest Regression
-- Feature Importance
-- Mean Absolute Error (MAE)
-- Cross-validation implícita no Random Forest
+## Notas
 
-## 📝 Estrutura do código
-
-```
-regressao_simples.py
-├── main()              # Função principal
-├── criar_graficos()    # Visualização
-└── testar_modelo()     # Testes com dados novos
-```
-
-
----
-Projeto desenvolvido para fins educacionais
+Projeto feito pra aprender os conceitos básicos de ML como dividir dados em treino/teste, usar Random Forest e avaliar o modelo.

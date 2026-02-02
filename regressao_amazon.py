@@ -18,8 +18,8 @@ from sklearn.metrics import mean_absolute_error
 
 # CONFIGURAÇÕES
 
-CAMINHO_DADOS = '/mnt/user-data/uploads/amazon_sales_dataset.csv'
-CAMINHO_SAIDA = '/mnt/user-data/outputs/projeto_regressao/resultados.png'
+CAMINHO_DADOS = '...\amazon_sales_dataset.csv'
+CAMINHO_SAIDA = '...\resultados (1).png'
 RANDOM_STATE = 42
 TAMANHO_TESTE = 0.2
 
@@ -170,8 +170,7 @@ for i in range(len(novos_dados)):
 
 # RESUMO FINAL
 
-print("\n" + "="*50)
+print('\n')
 print("PROJETO CONCLUÍDO!")
-print("="*50)
 print(f"\nErro médio: ${mae:.2f}")
 print(f"Total analisado: {len(df):,} vendas")
